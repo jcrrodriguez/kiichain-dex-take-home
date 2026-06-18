@@ -1,4 +1,5 @@
 import { useAccount } from 'wagmi'
+import { Skeleton } from '../components/ui/Skeleton'
 import { StatePanel } from '../components/ui/StatePanel'
 import { RateList } from '../features/rates/RateList'
 import { useRates } from '../features/rates/useRates'
@@ -14,19 +15,15 @@ export function WatchlistPage() {
   if (!account.isConnected) {
     return (
       <>
-        <h1>Watchlist</h1>
-        <StatePanel
-          title="Connect to use your watchlist"
-          actionLabel="Connect wallet"
-          onAction={dialog.openConnect}
-        >
+        <h1 className="mb-8 text-4xl font-semibold tracking-tight">Watchlist</h1>
+        <StatePanel title="Connect to use your watchlist" actionLabel="Connect wallet" onAction={dialog.openConnect}>
           Each wallet address has its own private browser watchlist.
         </StatePanel>
       </>
     )
   }
 
-  if (rates.isLoading) return <p>Loading watchlist rates…</p>
+  if (rates.isLoading) return <Skeleton rows={3} />
   if (rates.isError || !rates.data)
     return (
       <StatePanel title="Watchlist rates unavailable" actionLabel="Try again" onAction={() => rates.refetch()}>
@@ -36,18 +33,15 @@ export function WatchlistPage() {
 
   return (
     <>
-      <h1>Watchlist</h1>
+      <div className="mb-10">
+        <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-kii-400">Wallet scoped</p>
+        <h1 className="text-4xl font-semibold tracking-tight text-white">Watchlist</h1>
+        <p className="mt-3 text-sm text-muted">Saved locally for your connected wallet address.</p>
+      </div>
       {watchlist.symbols.length === 0 ? (
-        <StatePanel title="Your watchlist is empty">
-          Add tokens from the Market to see them here.
-        </StatePanel>
+        <StatePanel title="Your watchlist is empty">Add tokens from the Market to see them here.</StatePanel>
       ) : (
-        <RateList
-          rates={rates.data}
-          symbols={watchlist.symbols}
-          isWatched={watchlist.isWatched}
-          onToggle={watchlist.toggle}
-        />
+        <RateList rates={rates.data} symbols={watchlist.symbols} isWatched={watchlist.isWatched} onToggle={watchlist.toggle} />
       )}
     </>
   )

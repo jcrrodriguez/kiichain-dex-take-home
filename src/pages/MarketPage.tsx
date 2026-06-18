@@ -1,3 +1,5 @@
+import { Skeleton } from '../components/ui/Skeleton'
+import { StatePanel } from '../components/ui/StatePanel'
 import { RateList } from '../features/rates/RateList'
 import { useRates } from '../features/rates/useRates'
 import { useWatchlist } from '../features/watchlist/WatchlistContext'
@@ -7,7 +9,16 @@ export function MarketPage() {
   const rates = useRates()
   const watchlist = useWatchlist()
 
-  if (rates.isLoading) return <p>Loading rates…</p>
+  if (rates.isLoading)
+    return (
+      <>
+        <div className="mb-10">
+          <div className="mb-4 h-3 w-28 animate-pulse rounded bg-kii-950" />
+          <div className="h-10 w-72 animate-pulse rounded bg-ink-800" />
+        </div>
+        <Skeleton />
+      </>
+    )
   if (rates.isError || !rates.data)
     return (
       <StatePanel title="Rates unavailable" actionLabel="Try again" onAction={() => rates.refetch()}>
@@ -21,9 +32,7 @@ export function MarketPage() {
     <>
       <section className="mb-10 flex items-end justify-between gap-8">
         <div>
-          <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-kii-400">
-            Live market
-          </p>
+          <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-kii-400">Live market</p>
           <h1 className="text-4xl font-semibold tracking-tight text-white">USD reference rates</h1>
           <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
             A focused view of current token prices, refreshed automatically every 30 seconds.
@@ -37,12 +46,7 @@ export function MarketPage() {
           {rates.isFetching ? <span className="text-kii-400">Refreshing…</span> : null}
         </p>
       </section>
-      <RateList
-        rates={rates.data}
-        isWatched={watchlist.isWatched}
-        onToggle={watchlist.toggle}
-      />
+      <RateList rates={rates.data} isWatched={watchlist.isWatched} onToggle={watchlist.toggle} />
     </>
   )
 }
-import { StatePanel } from '../components/ui/StatePanel'
