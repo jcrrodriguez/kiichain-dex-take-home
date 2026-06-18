@@ -30,15 +30,15 @@ export function MarketPage() {
 
   return (
     <>
-      <section className="mb-10 flex items-end justify-between gap-8">
+      <section className="mb-10 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end sm:gap-8">
         <div>
           <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-kii-400">Live market</p>
-          <h1 className="text-4xl font-semibold tracking-tight text-white">USD reference rates</h1>
+          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">USD reference rates</h1>
           <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
             A focused view of current token prices, refreshed automatically every 30 seconds.
           </p>
         </div>
-        <p className="shrink-0 text-right font-mono text-xs text-muted">
+        <p className="shrink-0 text-left font-mono text-xs text-muted sm:text-right">
           <span className="block uppercase tracking-wider">Last updated</span>
           <time className="mt-1 block text-sm text-white" dateTime={new Date(rates.dataUpdatedAt).toISOString()}>
             {formatUpdatedAt(rates.dataUpdatedAt)}

@@ -5,7 +5,7 @@ export function AppShell() {
   return (
     <div className="min-h-screen">
       <header className="border-b border-ink-800/90 bg-ink-950/80">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
+        <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-4 py-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr]">
           <NavLink className="flex items-center gap-3" to="/">
             <span className="grid size-9 place-items-center rounded-lg bg-kii-400 font-mono text-sm font-black text-ink-950">
               K
@@ -17,7 +17,7 @@ export function AppShell() {
               </span>
             </span>
           </NavLink>
-          <nav className="flex items-center gap-1 rounded-xl border border-ink-800 bg-ink-900 p-1" aria-label="Primary navigation">
+          <nav className="order-3 col-span-2 flex items-center justify-center gap-1 rounded-xl border border-ink-800 bg-ink-900 p-1 lg:order-none lg:col-span-1" aria-label="Primary navigation">
             <NavLink
               className={({ isActive }) =>
                 `rounded-lg px-4 py-2 text-sm font-medium ${isActive ? 'bg-ink-700 text-white' : 'text-muted hover:text-white'}`
@@ -36,10 +36,10 @@ export function AppShell() {
               Watchlist
             </NavLink>
           </nav>
-          <ConnectButton />
+          <div className="justify-self-end"><ConnectButton /></div>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-5 py-12">
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         <Outlet />
       </main>
     </div>

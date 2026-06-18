@@ -12,7 +12,7 @@ export function RateValue({ value }: RateValueProps) {
   return (
     <motion.strong
       key={label}
-      className="font-mono text-xl font-medium tabular-nums text-white"
+      className="whitespace-nowrap font-mono text-lg font-medium tabular-nums text-white sm:text-xl"
       initial={reduceMotion ? false : { opacity: 0.45, y: 3 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.22 }}
@@ -21,4 +21,3 @@ export function RateValue({ value }: RateValueProps) {
     </motion.strong>
   )
 }
-
