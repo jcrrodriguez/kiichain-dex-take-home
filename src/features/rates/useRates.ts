@@ -34,6 +34,7 @@ export const ratesQueryOptions = queryOptions({
   queryKey: ['rates'],
   queryFn: fetchRates,
   refetchInterval: RATES_REFETCH_INTERVAL,
+  refetchIntervalInBackground: false,
 })
 
 export function useRates() {

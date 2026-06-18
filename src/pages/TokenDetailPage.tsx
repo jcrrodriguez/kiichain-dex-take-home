@@ -12,7 +12,7 @@ export function TokenDetailPage() {
   const watchlist = useWatchlist()
 
   if (rates.isLoading) return <p className="font-mono text-sm text-muted">Loading token rate…</p>
-  if (rates.isError || !rates.data) return <p className="text-danger">Unable to load this token.</p>
+  if (!rates.data) return <p className="text-danger">Unable to load this token.</p>
 
   const usdRate = rates.data[symbol]
   if (usdRate === undefined) {

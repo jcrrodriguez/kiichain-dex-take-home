@@ -2,6 +2,7 @@ import { useAccount } from 'wagmi'
 import { Skeleton } from '../components/ui/Skeleton'
 import { StatePanel } from '../components/ui/StatePanel'
 import { RateList } from '../features/rates/RateList'
+import { hasBackgroundError } from '../features/rates/queryState'
 import { useRates } from '../features/rates/useRates'
 import { useWalletDialog } from '../features/wallet/WalletDialogContext'
 import { useWatchlist } from '../features/watchlist/WatchlistContext'
@@ -24,7 +25,7 @@ export function WatchlistPage() {
   }
 
   if (rates.isLoading) return <Skeleton rows={3} />
-  if (rates.isError || !rates.data)
+  if (!rates.data)
     return (
       <StatePanel title="Watchlist rates unavailable" actionLabel="Try again" onAction={() => rates.refetch()}>
         Your saved tokens are safe, but their current rates could not be loaded.
@@ -33,6 +34,11 @@ export function WatchlistPage() {
 
   return (
     <>
+      {hasBackgroundError(rates.isError, rates.data) ? (
+        <div className="mb-6 rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning" role="status">
+          Rates may be stale. Your saved symbols are unchanged.
+        </div>
+      ) : null}
       <div className="mb-10">
         <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-kii-400">Wallet scoped</p>
         <h1 className="text-4xl font-semibold tracking-tight text-white">Watchlist</h1>

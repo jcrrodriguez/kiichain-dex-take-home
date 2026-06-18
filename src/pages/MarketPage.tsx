@@ -1,6 +1,7 @@
 import { Skeleton } from '../components/ui/Skeleton'
 import { StatePanel } from '../components/ui/StatePanel'
 import { RateList } from '../features/rates/RateList'
+import { hasBackgroundError } from '../features/rates/queryState'
 import { useRates } from '../features/rates/useRates'
 import { useWatchlist } from '../features/watchlist/WatchlistContext'
 import { formatUpdatedAt } from '../lib/formatters'
@@ -19,7 +20,7 @@ export function MarketPage() {
         <Skeleton />
       </>
     )
-  if (rates.isError || !rates.data)
+  if (!rates.data)
     return (
       <StatePanel title="Rates unavailable" actionLabel="Try again" onAction={() => rates.refetch()}>
         We could not reach the live rates feed.
@@ -30,6 +31,12 @@ export function MarketPage() {
 
   return (
     <>
+      {hasBackgroundError(rates.isError, rates.data) ? (
+        <div className="mb-6 flex items-center justify-between gap-4 rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning" role="status">
+          <span>Live refresh failed. Showing the last successful rates.</span>
+          <button className="font-semibold underline underline-offset-4" onClick={() => rates.refetch()} type="button">Retry</button>
+        </div>
+      ) : null}
       <section className="mb-10 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end sm:gap-8">
         <div>
           <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-kii-400">Live market</p>
