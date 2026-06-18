@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { formatUsd } from '../../lib/formatters'
+import { RateValue } from './RateValue'
 
 interface RateRowProps {
   symbol: string
@@ -17,9 +17,7 @@ export function RateRow({ symbol, usdRate, watched, onToggle }: RateRowProps) {
         </span>
         <span className="mt-1 block text-xs text-muted">USD reference rate</span>
       </Link>
-      <strong className="font-mono text-xl font-medium tabular-nums text-white">
-        {usdRate === undefined ? 'Unavailable' : formatUsd(usdRate)}
-      </strong>
+      <RateValue value={usdRate} />
       <button
         className={`min-h-10 rounded-lg border px-4 text-sm font-semibold ${watched ? 'border-kii-400/40 bg-kii-950 text-kii-300' : 'border-ink-700 text-muted hover:border-kii-400/50 hover:text-white'}`}
         type="button"

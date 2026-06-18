@@ -6,6 +6,7 @@ import {
   type PropsWithChildren,
 } from 'react'
 import { useAccount } from 'wagmi'
+import { useToast } from '../../components/ui/Toast'
 import { useWalletDialog } from '../wallet/WalletDialogContext'
 import { WatchlistContext } from './WatchlistContext'
 import { getWatchlistKey, readWatchlist, writeWatchlist } from './persistence'
@@ -37,6 +38,7 @@ function AddressWatchlistProvider({
   )
   const account = useAccount()
   const walletDialog = useWalletDialog()
+  const toast = useToast()
   useEffect(() => {
     if (storageKey) writeWatchlist(storageKey, symbols)
   }, [storageKey, symbols])
@@ -56,10 +58,17 @@ function AddressWatchlistProvider({
         return
       }
       dispatch({ type: 'add', symbol })
+      toast.notify(`${symbol} added to watchlist`)
     },
-    [account.isConnected, walletDialog],
+    [account.isConnected, toast, walletDialog],
   )
-  const remove = useCallback((symbol: string) => dispatch({ type: 'remove', symbol }), [])
+  const remove = useCallback(
+    (symbol: string) => {
+      dispatch({ type: 'remove', symbol })
+      toast.notify(`${symbol} removed from watchlist`)
+    },
+    [toast],
+  )
   const toggle = useCallback(
     (symbol: string) => {
       if (symbols.includes(symbol)) remove(symbol)
