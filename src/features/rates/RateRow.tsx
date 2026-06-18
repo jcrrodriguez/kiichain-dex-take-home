@@ -19,6 +19,7 @@ export function RateRow({ symbol, usdRate, watched, onToggle }: RateRowProps) {
       </Link>
       <div className="text-right"><RateValue value={usdRate} /></div>
       <button
+        aria-label={`${watched ? 'Remove' : 'Add'} ${symbol} ${watched ? 'from' : 'to'} watchlist`}
         className={`col-span-2 min-h-10 rounded-lg border px-4 text-sm font-semibold sm:col-span-1 ${watched ? 'border-kii-400/40 bg-kii-950 text-kii-300' : 'border-ink-700 text-muted hover:border-kii-400/50 hover:text-white'}`}
         type="button"
         onClick={() => onToggle(symbol)}

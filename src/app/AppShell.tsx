@@ -4,6 +4,9 @@ import { ConnectButton } from '../features/wallet/ConnectButton'
 export function AppShell() {
   return (
     <div className="min-h-screen">
+      <a className="fixed left-4 top-4 z-[70] -translate-y-24 rounded-lg bg-kii-400 px-4 py-2 font-semibold text-ink-950 focus:translate-y-0" href="#main-content">
+        Skip to content
+      </a>
       <header className="border-b border-ink-800/90 bg-ink-950/80">
         <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-4 py-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr]">
           <NavLink className="flex items-center gap-3" to="/">
@@ -39,7 +42,7 @@ export function AppShell() {
           <div className="justify-self-end"><ConnectButton /></div>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12" id="main-content" tabIndex={-1}>
         <Outlet />
       </main>
     </div>

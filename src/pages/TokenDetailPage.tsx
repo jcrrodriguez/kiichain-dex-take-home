@@ -31,8 +31,8 @@ export function TokenDetailPage() {
         <Link className="text-kii-400" to="/">Market</Link> / Token
       </p>
       <h1 className="mt-5 text-5xl font-semibold tracking-tight">{symbol}</h1>
-      <p className="mb-8 mt-3 text-sm text-muted">
-        Last updated <time>{formatUpdatedAt(rates.dataUpdatedAt)}</time>
+      <p aria-atomic="true" aria-live="polite" className="mb-8 mt-3 text-sm text-muted">
+        Last updated <time dateTime={new Date(rates.dataUpdatedAt).toISOString()}>{formatUpdatedAt(rates.dataUpdatedAt)}</time>
       </p>
       <ul className="overflow-hidden rounded-2xl border border-ink-800 bg-ink-900 shadow-panel">
         <RateRow symbol={symbol} usdRate={usdRate} watched={watchlist.isWatched(symbol)} onToggle={watchlist.toggle} />

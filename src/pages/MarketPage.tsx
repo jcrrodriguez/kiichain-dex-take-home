@@ -38,7 +38,7 @@ export function MarketPage() {
             A focused view of current token prices, refreshed automatically every 30 seconds.
           </p>
         </div>
-        <p className="shrink-0 text-left font-mono text-xs text-muted sm:text-right">
+        <p aria-atomic="true" aria-live="polite" className="shrink-0 text-left font-mono text-xs text-muted sm:text-right">
           <span className="block uppercase tracking-wider">Last updated</span>
           <time className="mt-1 block text-sm text-white" dateTime={new Date(rates.dataUpdatedAt).toISOString()}>
             {formatUpdatedAt(rates.dataUpdatedAt)}

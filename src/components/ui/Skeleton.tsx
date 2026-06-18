@@ -4,7 +4,8 @@ interface SkeletonProps {
 
 export function Skeleton({ rows = 6 }: SkeletonProps) {
   return (
-    <div aria-label="Loading rates" className="overflow-hidden rounded-2xl border border-ink-800 bg-ink-900">
+    <div aria-busy="true" aria-label="Loading rates" className="overflow-hidden rounded-2xl border border-ink-800 bg-ink-900" role="status">
+      <span className="sr-only">Loading live rates</span>
       {Array.from({ length: rows }, (_, index) => (
         <div className="grid grid-cols-[1fr_7rem] gap-4 border-b border-ink-800 px-4 py-6 last:border-0 sm:grid-cols-[1fr_8rem_5rem] sm:gap-5 sm:px-6" key={index}>
           <div className="space-y-2">
