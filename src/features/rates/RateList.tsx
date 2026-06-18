@@ -14,7 +14,7 @@ export function RateList({ rates, symbols, isWatched, onToggle }: RateListProps)
   )
 
   return (
-    <ul>
+    <ul className="overflow-hidden rounded-2xl border border-ink-800 bg-ink-900 shadow-panel">
       {sortedSymbols.map((symbol) => (
         <RateRow
           key={symbol}
@@ -27,4 +27,3 @@ export function RateList({ rates, symbols, isWatched, onToggle }: RateListProps)
     </ul>
   )
 }
-

@@ -19,14 +19,24 @@ export function MarketPage() {
 
   return (
     <>
-      <h1>Market</h1>
-      <p>
-        Last updated:{' '}
-        <time dateTime={new Date(rates.dataUpdatedAt).toISOString()}>
-          {formatUpdatedAt(rates.dataUpdatedAt)}
-        </time>
-        {rates.isFetching ? ' · Refreshing…' : null}
-      </p>
+      <section className="mb-10 flex items-end justify-between gap-8">
+        <div>
+          <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-kii-400">
+            Live market
+          </p>
+          <h1 className="text-4xl font-semibold tracking-tight text-white">USD reference rates</h1>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
+            A focused view of current token prices, refreshed automatically every 30 seconds.
+          </p>
+        </div>
+        <p className="shrink-0 text-right font-mono text-xs text-muted">
+          <span className="block uppercase tracking-wider">Last updated</span>
+          <time className="mt-1 block text-sm text-white" dateTime={new Date(rates.dataUpdatedAt).toISOString()}>
+            {formatUpdatedAt(rates.dataUpdatedAt)}
+          </time>
+          {rates.isFetching ? <span className="text-kii-400">Refreshing…</span> : null}
+        </p>
+      </section>
       <RateList
         rates={rates.data}
         isWatched={watchlist.isWatched}

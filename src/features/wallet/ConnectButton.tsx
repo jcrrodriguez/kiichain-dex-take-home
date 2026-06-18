@@ -10,12 +10,11 @@ export function ConnectButton() {
 
   if (account.isConnected && account.address) {
     return (
-      <Button onClick={() => disconnect()}>
+      <Button className="font-mono" onClick={() => disconnect()}>
         {formatAddress(account.address)} · Disconnect
       </Button>
     )
   }
 
-  return <Button onClick={dialog.openConnect}>Connect wallet</Button>
+  return <Button variant="primary" onClick={dialog.openConnect}>Connect wallet</Button>
 }
-

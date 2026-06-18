@@ -16,7 +16,10 @@ describe('RateList', () => {
     )
 
     const links = screen.getAllByRole('link')
-    expect(links.map((link) => link.textContent)).toEqual(['ADA', 'ETH'])
+    expect(links.map((link) => link.getAttribute('aria-label'))).toEqual([
+      'View ADA details',
+      'View ETH details',
+    ])
     expect(screen.getByText('$0.16128')).toBeInTheDocument()
     expect(screen.getByText('$1,674.58')).toBeInTheDocument()
   })
