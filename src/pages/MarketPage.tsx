@@ -8,7 +8,14 @@ export function MarketPage() {
   const watchlist = useWatchlist()
 
   if (rates.isLoading) return <p>Loading rates…</p>
-  if (rates.isError || !rates.data) return <p>Unable to load rates.</p>
+  if (rates.isError || !rates.data)
+    return (
+      <StatePanel title="Rates unavailable" actionLabel="Try again" onAction={() => rates.refetch()}>
+        We could not reach the live rates feed.
+      </StatePanel>
+    )
+  if (Object.keys(rates.data).length === 0)
+    return <StatePanel title="No rates found">The rates feed returned no tokens.</StatePanel>
 
   return (
     <>
@@ -28,3 +35,4 @@ export function MarketPage() {
     </>
   )
 }
+import { StatePanel } from '../components/ui/StatePanel'
