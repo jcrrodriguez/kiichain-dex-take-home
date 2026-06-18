@@ -1,0 +1,41 @@
+import { queryOptions, useQuery } from '@tanstack/react-query'
+import { RATES_ENDPOINT, RATES_REFETCH_INTERVAL } from '../../lib/constants'
+import type { RatesResponse } from './types'
+
+export function parseRatesResponse(value: unknown): RatesResponse {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    throw new Error('Invalid rates response')
+  }
+
+  const entries = Object.entries(value)
+  if (
+    entries.some(
+      ([symbol, rate]) =>
+        symbol.length === 0 || typeof rate !== 'number' || !Number.isFinite(rate),
+    )
+  ) {
+    throw new Error('Invalid rates response')
+  }
+
+  return Object.fromEntries(entries)
+}
+
+async function fetchRates(): Promise<RatesResponse> {
+  const response = await fetch(RATES_ENDPOINT)
+
+  if (!response.ok) {
+    throw new Error(`Rates request failed (${response.status})`)
+  }
+
+  return parseRatesResponse(await response.json())
+}
+
+export const ratesQueryOptions = queryOptions({
+  queryKey: ['rates'],
+  queryFn: fetchRates,
+  refetchInterval: RATES_REFETCH_INTERVAL,
+})
+
+export function useRates() {
+  return useQuery(ratesQueryOptions)
+}
