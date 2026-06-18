@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import { ConnectButton } from '../features/wallet/ConnectButton'
 
 export function AppShell() {
   return (
@@ -8,6 +9,7 @@ export function AppShell() {
           <NavLink to="/">Market</NavLink>{' '}
           <NavLink to="/watchlist">Watchlist</NavLink>
         </nav>
+        <ConnectButton />
       </header>
       <main>
         <Outlet />
@@ -15,4 +17,3 @@ export function AppShell() {
     </>
   )
 }
-
