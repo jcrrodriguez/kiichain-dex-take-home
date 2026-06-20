@@ -4,7 +4,7 @@ import { App } from './App'
 import { AppProviders } from './AppProviders'
 
 describe('App', () => {
-  it('renders the three route links', () => {
+  it('renders primary navigation and the wallet action', () => {
     render(
       <AppProviders>
         <App />

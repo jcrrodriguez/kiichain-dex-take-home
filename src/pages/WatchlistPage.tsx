@@ -1,14 +1,16 @@
+import { useNavigate } from 'react-router-dom'
 import { useAccount } from 'wagmi'
 import { Skeleton } from '../components/ui/Skeleton'
 import { StatePanel } from '../components/ui/StatePanel'
-import { RateList } from '../features/rates/RateList'
-import { hasBackgroundError } from '../features/rates/queryState'
+import { RateBrowser } from '../features/rates/RateBrowser'
+import { RefreshWarning } from '../features/rates/RefreshWarning'
 import { useRates } from '../features/rates/useRates'
 import { useWalletDialog } from '../features/wallet/WalletDialogContext'
 import { useWatchlist } from '../features/watchlist/WatchlistContext'
 
 export function WatchlistPage() {
   const account = useAccount()
+  const navigate = useNavigate()
   const dialog = useWalletDialog()
   const watchlist = useWatchlist()
   const rates = useRates()
@@ -16,8 +18,15 @@ export function WatchlistPage() {
   if (!account.isConnected) {
     return (
       <>
-        <h1 className="mb-8 text-4xl font-semibold tracking-tight">Watchlist</h1>
-        <StatePanel title="Connect to use your watchlist" actionLabel="Connect wallet" onAction={dialog.openConnect}>
+        <h1 className="mb-8 text-4xl font-semibold">Watchlist</h1>
+        <StatePanel
+          actionLabel="Connect wallet"
+          icon="◇"
+          onAction={dialog.openConnect}
+          secondaryActionLabel="Explore Markets"
+          secondaryActionTo="/"
+          title="Connect to use your watchlist"
+        >
           Each wallet address has its own private browser watchlist.
         </StatePanel>
       </>
@@ -34,20 +43,35 @@ export function WatchlistPage() {
 
   return (
     <>
-      {hasBackgroundError(rates.isError, rates.data) ? (
-        <div className="mb-6 rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning" role="status">
+      {rates.isError && rates.data ? (
+        <RefreshWarning>
           Rates may be stale. Your saved symbols are unchanged.
-        </div>
+        </RefreshWarning>
       ) : null}
       <div className="mb-10">
-        <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-kii-400">Wallet scoped</p>
-        <h1 className="text-4xl font-semibold tracking-tight text-white">Watchlist</h1>
+        <p className="mb-3 text-label text-kii-400">Wallet scoped</p>
+        <h1 className="text-4xl font-semibold text-white">Watchlist</h1>
         <p className="mt-3 text-sm text-muted">Saved locally for your connected wallet address.</p>
       </div>
       {watchlist.symbols.length === 0 ? (
-        <StatePanel title="Your watchlist is empty">Add tokens from the Market to see them here.</StatePanel>
+        <StatePanel
+          actionLabel="Add your first token"
+          icon="★"
+          onAction={() => navigate('/')}
+          secondaryActionLabel="Explore Markets"
+          secondaryActionTo="/"
+          title="Your watchlist is empty"
+        >
+          Add tokens from the Market to see them here.
+        </StatePanel>
       ) : (
-        <RateList rates={rates.data} symbols={watchlist.symbols} isWatched={watchlist.isWatched} onToggle={watchlist.toggle} />
+        <RateBrowser
+          isWatched={watchlist.isWatched}
+          onToggle={watchlist.toggle}
+          rates={rates.data}
+          storageKey="watchlist:view"
+          symbols={watchlist.symbols}
+        />
       )}
     </>
   )

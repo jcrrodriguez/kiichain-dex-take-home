@@ -1,31 +1,39 @@
+import { motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { NATIVE_SYMBOL } from '../../lib/constants'
+import { WatchToggleButton } from '../watchlist/WatchToggleButton'
 import { RateValue } from './RateValue'
+import { TokenIcon } from './TokenIcon'
 
 interface RateRowProps {
   symbol: string
   usdRate?: number
   watched: boolean
   onToggle: (symbol: string) => void
+  index?: number
+  stagger?: boolean
 }
 
-export function RateRow({ symbol, usdRate, watched, onToggle }: RateRowProps) {
+export function RateRow({ symbol, usdRate, watched, onToggle, index = 0, stagger = false }: RateRowProps) {
+  const reduceMotion = useReducedMotion()
+  const isNative = symbol === NATIVE_SYMBOL
+  const animateIn = stagger && !reduceMotion
+
   return (
-    <li className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-ink-800 px-4 py-5 last:border-b-0 hover:bg-ink-850 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-5 sm:px-6">
-      <Link aria-label={`View ${symbol} details`} className="min-w-0" to={`/token/${symbol}`}>
-        <span className="block font-mono text-sm font-bold tracking-[0.08em] text-white">
-          {symbol}
-        </span>
-        <span className="mt-1 block text-xs text-muted">USD reference rate</span>
+    <motion.li
+      animate={stagger ? { opacity: 1, y: 0 } : false}
+      className={`group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-l-2 border-ink-800 px-4 py-3.5 last:border-b-0 hover:bg-ink-850 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-5 sm:px-6 ${isNative ? 'border-l-kii-400 bg-kii-950/40' : 'border-l-transparent'}`}
+      initial={stagger ? (animateIn ? { opacity: 0, y: 6 } : false) : false}
+      transition={{ delay: animateIn ? index * 0.05 : 0, duration: 0.22 }}
+    >
+      <Link aria-label={`View ${symbol} details`} className="flex min-w-0 items-center gap-3" to={`/token/${symbol}`}>
+        <TokenIcon symbol={symbol} />
+        <span className="text-symbol truncate text-sm text-white">{symbol}</span>
       </Link>
       <div className="text-right"><RateValue value={usdRate} /></div>
-      <button
-        aria-label={`${watched ? 'Remove' : 'Add'} ${symbol} ${watched ? 'from' : 'to'} watchlist`}
-        className={`col-span-2 min-h-10 rounded-lg border px-4 text-sm font-semibold sm:col-span-1 ${watched ? 'border-kii-400/40 bg-kii-950 text-kii-300' : 'border-ink-700 text-muted hover:border-kii-400/50 hover:text-white'}`}
-        type="button"
-        onClick={() => onToggle(symbol)}
-      >
-        {watched ? 'Remove' : 'Add'}
-      </button>
-    </li>
+      <div className="col-span-2 flex justify-end sm:col-span-1">
+        <WatchToggleButton symbol={symbol} watched={watched} onToggle={onToggle} />
+      </div>
+    </motion.li>
   )
 }

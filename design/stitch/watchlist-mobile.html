@@ -1,0 +1,386 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TRMNL.X | Rate Desk Watchlist</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #0A0B0D;
+            color: #e2e4d5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Custom scrollbar for terminal feel */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #11140c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #434938;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8d937e;
+        }
+        .ticker-flash-up {
+            animation: flash-green 1.5s ease-out;
+        }
+        @keyframes flash-green {
+            0% { color: #a4d64c; }
+            100% { color: inherit; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#a4d64c",
+                        "secondary-fixed": "#dce2f3",
+                        "on-tertiary-fixed": "#201731",
+                        "surface-container-lowest": "#0c0f07",
+                        "on-primary-fixed-variant": "#354e00",
+                        "outline": "#8d937e",
+                        "tertiary-fixed-dim": "#cfc0e3",
+                        "on-surface-variant": "#c3c9b2",
+                        "background": "#0A0B0D",
+                        "on-error-container": "#ffdad6",
+                        "secondary-container": "#404754",
+                        "tertiary-fixed": "#ecdcff",
+                        "surface-tint": "#a4d64c",
+                        "secondary-fixed-dim": "#c0c7d6",
+                        "secondary": "#c0c7d6",
+                        "on-secondary-fixed-variant": "#404754",
+                        "inverse-primary": "#476800",
+                        "on-primary-fixed": "#131f00",
+                        "on-background": "#e2e4d5",
+                        "primary-fixed": "#bff365",
+                        "on-tertiary-fixed-variant": "#4d425e",
+                        "on-secondary": "#2a313d",
+                        "on-secondary-container": "#aeb5c5",
+                        "on-primary-container": "#4b6e00",
+                        "inverse-surface": "#e2e4d5",
+                        "on-surface": "#e2e4d5",
+                        "outline-variant": "#222528",
+                        "on-error": "#690005",
+                        "surface-variant": "#141619",
+                        "surface": "#11140c",
+                        "surface-container-high": "#282b21",
+                        "surface-container": "#141619",
+                        "error": "#ffb4ab",
+                        "primary-container": "#bef264",
+                        "inverse-on-surface": "#2e3227",
+                        "surface-container-low": "#1a1d13",
+                        "surface-bright": "#373a30",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#362b47",
+                        "tertiary-container": "#ebdbff",
+                        "primary": "#fefff1",
+                        "surface-container-highest": "#33362b",
+                        "on-secondary-fixed": "#151c27",
+                        "surface-dim": "#11140c",
+                        "on-tertiary-container": "#6a5e7d",
+                        "on-primary": "#233600",
+                        "tertiary": "#fffeff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "2px",
+                        "lg": "4px",
+                        "xl": "8px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "gutter": "16px",
+                        "row-height-standard": "48px",
+                        "row-height-dense": "32px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Geist"],
+                        "data-lg": ["JetBrains Mono"],
+                        "body-md": ["Geist"],
+                        "label-sm": ["Geist"],
+                        "data-md": ["JetBrains Mono"],
+                        "headline-md": ["Geist"],
+                        "data-sm": ["JetBrains Mono"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed-dim selection:text-on-primary">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-row-height-standard bg-surface-container border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim">monitoring</span>
+<span class="font-headline-md text-headline-md font-bold text-primary-fixed-dim tracking-tighter">TRMNL.X</span>
+</div>
+<nav class="hidden md:flex items-center ml-8 gap-2">
+<a class="text-on-surface-variant hover:text-on-surface px-4 py-1 font-label-sm text-label-sm transition-colors" href="#">DASHBOARD</a>
+<a class="bg-secondary-container text-primary-fixed-dim font-medium px-4 py-1 rounded-full font-label-sm text-label-sm" href="#">WATCHLIST</a>
+<a class="text-on-surface-variant hover:text-on-surface px-4 py-1 font-label-sm text-label-sm transition-colors" href="#">TERMINAL</a>
+<a class="text-on-surface-variant hover:text-on-surface px-4 py-1 font-label-sm text-label-sm transition-colors" href="#">LIQUIDITY</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center gap-2 px-3 py-1 bg-surface-container-lowest border border-outline-variant rounded">
+<div class="w-1.5 h-1.5 rounded-full bg-primary-fixed-dim shadow-[0_0_8px_#a4d64c]"></div>
+<span class="font-data-sm text-data-sm text-primary-fixed-dim uppercase">Live Feed</span>
+</div>
+<button class="bg-primary-fixed-dim text-on-primary font-label-sm text-label-sm px-4 py-1.5 rounded-lg hover:brightness-110 transition-all font-bold">CONNECT WALLET</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-[48px] min-h-screen">
+<div class="max-w-7xl mx-auto px-gutter py-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">Watchlisted Assets</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">High-frequency monitoring of your primary trading pairs and liquidity pools.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="bg-surface-container-lowest border border-outline-variant font-data-sm text-data-sm text-on-surface px-9 py-2 focus:ring-1 focus:ring-primary-fixed-dim focus:border-primary-fixed-dim outline-none w-64 transition-all" placeholder="FILTER TOKENS..." type="text">
+</div>
+<button class="bg-surface-container border border-outline-variant p-2 hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface">tune</span>
+</button>
+</div>
+</div>
+<!-- Terminal Data Grid -->
+<div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+<!-- Grid Headers -->
+<div class="grid grid-cols-[1fr_2fr_1.5fr_1.5fr_1.5fr_48px] items-center px-6 h-10 bg-surface-container-high border-b border-outline-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Asset</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase text-right">Last Price</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase text-right">24h Delta</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase text-right">24h Volume</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase text-right">Market Cap</span>
+<span></span>
+</div>
+<!-- Asset Rows -->
+<div class="flex flex-col">
+<!-- BTC Row -->
+<div class="grid grid-cols-[1fr_2fr_1.5fr_1.5fr_1.5fr_48px] items-center px-6 h-row-height-standard hover:bg-[#1C1E22] border-b border-outline-variant transition-colors group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest border border-outline-variant flex items-center justify-center grayscale group-hover:grayscale-0 transition-all overflow-hidden">
+<img class="w-5 h-5 object-contain" data-alt="A minimalist desaturated orange bitcoin logo with clean white geometry, presented as a professional vector graphic against a dark charcoal technical background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSzIOAGhMm1HZ5nJ30DaLa0ldWRYbb8pn-kfc3Clnxdsco8VxIG-biTKAXLIv5B0fG68NzsmG0SnIyCybMk8pUZ1vle49vERYlzj39ZcG0xqoGb28tbnZbYXMe-E20gVI52ANzXHgrQ59UjJyQkShJ_cd--NMIreGBM2Y0z-N0aEeykuOiMqFiqwBIsQg2rqhR6IKDhf1gjoUzn5EyPTiBg1murHa2vteMu7NT6kw9hBT7RAF6SFy7xiFlfKODuVu5UgABg8_WQqU">
+</div>
+<div class="flex flex-col">
+<span class="font-data-md text-data-md text-on-surface font-bold">BTC</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant leading-none uppercase">Bitcoin</span>
+</div>
+</div>
+<div class="font-data-lg text-data-lg text-right text-primary tabular-nums tracking-tight">$64,281.42</div>
+<div class="font-data-md text-data-md text-right text-primary-fixed-dim flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                            +2.48%
+                        </div>
+<div class="font-data-md text-data-md text-right text-on-surface-variant tabular-nums">$32.14B</div>
+<div class="font-data-md text-data-md text-right text-on-surface-variant tabular-nums">$1.26T</div>
+<button class="flex justify-center text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+<!-- ETH Row -->
+<div class="grid grid-cols-[1fr_2fr_1.5fr_1.5fr_1.5fr_48px] items-center px-6 h-row-height-standard hover:bg-[#1C1E22] border-b border-outline-variant transition-colors group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest border border-outline-variant flex items-center justify-center grayscale group-hover:grayscale-0 transition-all overflow-hidden">
+<img class="w-5 h-5 object-contain" data-alt="A clean, geometric white Ethereum crystal logo silhouette on a dark textured surface, captured with sharp professional lighting to emphasize its architectural form within a high-tech trading interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwWQhExMVMyW7rz76cg5UOAAdrLUPGunyTLOcPSmbeRZRXyYbu64sEtYBvKFVW3S-DMw7UI3I83btS0blv9PNkmCNTOLGRzOIxHEk8L6u2yRXHZro4QCQPzIpewkIX2WLgnYDZCCZBxFlWjhbgKAPS_mEI6HHmq8-50iEF2RtUXKng5e3Mt-CK_tbdb_vsmLMQIOQnKQd1t2iGhdC1f0TKr_TOYKqcZuwIYnYWSrrSj25K2GK5O4Z_yn77o2k_U_gJVok9G7IwB6I">
+</div>
+<div class="flex flex-col">
+<span class="font-data-md text-data-md text-on-surface font-bold">ETH</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant leading-none uppercase">Ethereum</span>
+</div>
+</div>
+<div class="font-data-lg text-data-lg text-right text-primary tabular-nums tracking-tight">$3,429.11</div>
+<div class="font-data-md text-data-md text-right text-primary-fixed-dim flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                            +1.12%
+                        </div>
+<div class="font-data-md text-data-md text-right text-on-surface-variant tabular-nums">$18.92B</div>
+<div class="font-data-md text-data-md text-right text-on-surface-variant tabular-nums">$412.3B</div>
+<button class="flex justify-center text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+<!-- SOL Row -->
+<div class="grid grid-cols-[1fr_2fr_1.5fr_1.5fr_1.5fr_48px] items-center px-6 h-row-height-standard hover:bg-[#1C1E22] border-b border-outline-variant transition-colors group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest border border-outline-variant flex items-center justify-center grayscale group-hover:grayscale-0 transition-all overflow-hidden">
+<img class="w-5 h-5 object-contain" data-alt="The Solana brand icon featuring three horizontal gradient bars in a minimalist, sharp-edged technical style, rendered on a dark low-light background suitable for a professional finance dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO6Vw9BFAvq2ETefp5-Z5UVNs0CgkW2uKThzc4NaoNFANXyKMP8PIOzWAEGuALVLl7IpduhVYRyQ4YjdxNjOUoLmhiu70kcZ1SeXGZFedyYIPfdxQSyVbIHaQIIbVasy9Yz_L-7akgtM8O5-sBUKzu7uZt_iM1nJGNlk9lKwavx5F-COWkLg46Ye8ehuwEKUz575kpG4spmna-pq9BKxiqA6Urx43uXiR15IoW4wvUDy50aQpYxQP7qHPYElI6NhK6xX-umaDBfFw">
+</div>
+<div class="flex flex-col">
+<span class="font-data-md text-data-md text-on-surface font-bold">SOL</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant leading-none uppercase">Solana</span>
+</div>
+</div>
+<div class="font-data-lg text-data-lg text-right text-primary tabular-nums tracking-tight">$145.62</div>
+<div class="font-data-md text-data-md text-right text-[#FFC107] flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-sm">trending_down</span>
+                            -4.52%
+                        </div>
+<div class="font-data-md text-data-md text-right text-on-surface-variant tabular-nums">$4.11B</div>
+<div class="font-data-md text-data-md text-right text-on-surface-variant tabular-nums">$64.8B</div>
+<button class="flex justify-center text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+<!-- KII Row -->
+<div class="grid grid-cols-[1fr_2fr_1.5fr_1.5fr_1.5fr_48px] items-center px-6 h-row-height-standard hover:bg-[#1C1E22] border-b border-outline-variant transition-colors group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest border border-outline-variant flex items-center justify-center grayscale group-hover:grayscale-0 transition-all overflow-hidden">
+<img class="w-5 h-5 object-contain" data-alt="A stylized minimalist K logo representational of KiiChain, using sleek line work and a futuristic lime green accent palette on a deep black terminal background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIuylR00Ufa6KznDzBsiliDHSekfU8kO_CMCeL87KDU9udj-75hGigI98-iZUJ_1eQqZyKrWyefsp6RnX1FszHFXki3uzH2EfTuPfnl4jtRxgWC-2MyILLADzd6RvnMvonVEjOMr70JRG4CPjJEMywgFeQlE3dnKEXzXE11cRp-kJsENa6OeXdI0YETeoYyMCu0Ro8ZiOh4GeqT4ikpGGBu8b9QzVUpBD66F4KGL5KjrU5wRJFUVkEIiO0xKZHUtnAUWptmdbwDW8">
+</div>
+<div class="flex flex-col">
+<span class="font-data-md text-data-md text-on-surface font-bold">KII</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant leading-none uppercase">KiiChain</span>
+</div>
+</div>
+<div class="font-data-lg text-data-lg text-right text-primary tabular-nums tracking-tight">$0.8421</div>
+<div class="font-data-md text-data-md text-right text-primary-fixed-dim flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                            +12.4%
+                        </div>
+<div class="font-data-md text-data-md text-right text-on-surface-variant tabular-nums">$842.1M</div>
+<div class="font-data-md text-data-md text-right text-on-surface-variant tabular-nums">$2.1B</div>
+<button class="flex justify-center text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dashboard Stats & Market Pulse -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mt-8">
+<div class="bg-surface-container border border-outline-variant p-6 rounded-lg">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Global Volatility Index</span>
+<span class="material-symbols-outlined text-primary-fixed-dim">query_stats</span>
+</div>
+<div class="h-16 w-full flex items-end gap-1 px-1">
+<!-- Tiny visual bar chart placeholder -->
+<div class="flex-1 bg-outline-variant rounded-t-sm" style="height: 40%"></div>
+<div class="flex-1 bg-outline-variant rounded-t-sm" style="height: 60%"></div>
+<div class="flex-1 bg-outline-variant rounded-t-sm" style="height: 35%"></div>
+<div class="flex-1 bg-primary-fixed-dim rounded-t-sm" style="height: 85%"></div>
+<div class="flex-1 bg-primary-fixed-dim rounded-t-sm" style="height: 70%"></div>
+<div class="flex-1 bg-outline-variant rounded-t-sm" style="height: 50%"></div>
+<div class="flex-1 bg-outline-variant rounded-t-sm" style="height: 90%"></div>
+<div class="flex-1 bg-outline-variant rounded-t-sm" style="height: 65%"></div>
+</div>
+<div class="mt-4 flex justify-between items-end">
+<span class="font-data-lg text-data-lg text-primary">18.42</span>
+<span class="font-data-sm text-data-sm text-primary-fixed-dim">LOW IMPACT</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-6 rounded-lg">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Watchlist Dominance</span>
+<span class="material-symbols-outlined text-on-surface-variant">donut_small</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full border-4 border-primary-fixed-dim border-r-transparent animate-spin-slow"></div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary-fixed-dim"></div>
+<span class="font-data-sm text-data-sm text-on-surface">BTC (54.2%)</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+<span class="font-data-sm text-data-sm text-on-surface">ETH (28.1%)</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-6 rounded-lg flex flex-col justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Alert Thresholds</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Active triggers for price movement &gt; 5% in 15m intervals.</p>
+</div>
+<button class="mt-4 w-full border border-outline-variant py-2 font-label-sm text-label-sm text-on-surface hover:bg-surface-variant transition-colors uppercase">Configure Alerts</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Stats / Status Bar -->
+<footer class="fixed bottom-0 left-0 w-full h-8 bg-surface-container-lowest border-t border-outline-variant px-gutter flex items-center justify-between z-50">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-fixed-dim"></span>
+<span class="font-data-sm text-[10px] text-primary-fixed-dim uppercase">Mainnet Online</span>
+</div>
+<div class="h-3 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase">Latency</span>
+<span class="font-data-sm text-[10px] text-on-surface">24ms</span>
+</div>
+<div class="h-3 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase">Gas</span>
+<span class="font-data-sm text-[10px] text-on-surface">12 Gwei</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-data-sm text-[10px] text-on-surface-variant tabular-nums">14:28:01 UTC</span>
+<div class="bg-primary-fixed-dim px-2 h-full flex items-center">
+<span class="font-data-sm text-[10px] text-on-primary font-bold">STABLE</span>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for terminal "Live" feel
+        setInterval(() => {
+            const prices = document.querySelectorAll('.font-data-lg');
+            const target = prices[Math.floor(Math.random() * prices.length)];
+            
+            const currentValStr = target.innerText.replace(/[$,]/g, '');
+            let currentVal = parseFloat(currentValStr);
+            
+            // Simulating a small movement
+            const change = (Math.random() - 0.5) * (currentVal * 0.0001);
+            const newVal = currentVal + change;
+            
+            target.innerText = '$' + newVal.toLocaleString(undefined, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+            
+            target.classList.add('ticker-flash-up');
+            setTimeout(() => {
+                target.classList.remove('ticker-flash-up');
+            }, 1000);
+        }, 3000);
+
+        // Simple remove row animation logic
+        document.querySelectorAll('button .material-symbols-outlined').forEach(btn => {
+            if (btn.innerText === 'close') {
+                btn.parentElement.addEventListener('click', function() {
+                    const row = this.closest('.grid');
+                    row.style.opacity = '0';
+                    row.style.transform = 'translateX(10px)';
+                    row.style.transition = 'all 0.3s ease';
+                    setTimeout(() => row.remove(), 300);
+                });
+            }
+        });
+    </script>
+</body></html>

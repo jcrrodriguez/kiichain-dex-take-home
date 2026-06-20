@@ -1,5 +1,6 @@
 import { queryOptions, useQuery } from '@tanstack/react-query'
 import { RATES_ENDPOINT, RATES_REFETCH_INTERVAL } from '../../lib/constants'
+import { recordRatesSnapshot } from './sessionHistoryStore'
 import type { RatesResponse } from './types'
 
 export function parseRatesResponse(value: unknown): RatesResponse {
@@ -27,7 +28,9 @@ async function fetchRates(): Promise<RatesResponse> {
     throw new Error(`Rates request failed (${response.status})`)
   }
 
-  return parseRatesResponse(await response.json())
+  const rates = parseRatesResponse(await response.json())
+  recordRatesSnapshot(rates, Date.now())
+  return rates
 }
 
 export const ratesQueryOptions = queryOptions({

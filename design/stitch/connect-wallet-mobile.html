@@ -1,0 +1,292 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0A0B0D;
+            color: #e2e4d5;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Custom scrollbar for terminal look */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0A0B0D; }
+        ::-webkit-scrollbar-thumb { background: #222528; }
+        ::-webkit-scrollbar-thumb:hover { background: #33362b; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#2e3227",
+                        "inverse-surface": "#e2e4d5",
+                        "on-background": "#e2e4d5",
+                        "on-tertiary-fixed": "#201731",
+                        "on-primary": "#233600",
+                        "on-tertiary-container": "#6a5e7d",
+                        "secondary": "#c0c7d6",
+                        "surface-container-highest": "#33362b",
+                        "tertiary": "#fffeff",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0c0f07",
+                        "on-primary-fixed": "#131f00",
+                        "surface-container-low": "#1a1d13",
+                        "primary-container": "#bef264",
+                        "on-tertiary-fixed-variant": "#4d425e",
+                        "secondary-container": "#404754",
+                        "tertiary-fixed": "#ecdcff",
+                        "surface-container": "#1e2117",
+                        "surface-tint": "#a4d64c",
+                        "primary": "#fefff1",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#434938",
+                        "on-secondary-fixed-variant": "#404754",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#c0c7d6",
+                        "on-secondary": "#2a313d",
+                        "secondary-fixed": "#dce2f3",
+                        "surface-bright": "#373a30",
+                        "surface-variant": "#33362b",
+                        "on-surface": "#e2e4d5",
+                        "on-surface-variant": "#c3c9b2",
+                        "tertiary-container": "#ebdbff",
+                        "on-secondary-container": "#aeb5c5",
+                        "on-primary-fixed-variant": "#354e00",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#4b6e00",
+                        "outline": "#8d937e",
+                        "surface": "#11140c",
+                        "background": "#11140c",
+                        "on-secondary-fixed": "#151c27",
+                        "tertiary-fixed-dim": "#cfc0e3",
+                        "surface-container-high": "#282b21",
+                        "primary-fixed": "#bff365",
+                        "surface-dim": "#11140c",
+                        "on-tertiary": "#362b47",
+                        "inverse-primary": "#476800",
+                        "primary-fixed-dim": "#a4d64c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "row-height-dense": "32px",
+                        "row-height-standard": "48px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "data-lg": ["JetBrains Mono"],
+                        "data-md": ["JetBrains Mono"],
+                        "data-sm": ["JetBrains Mono"],
+                        "body-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "data-lg": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "data-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "data-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md">
+<!-- Top Navigation Bar (Shared Component) -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-gutter h-16 border-b border-outline-variant bg-surface">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="grid_view">grid_view</span>
+<h1 class="flex items-center gap-2 font-display-lg text-[20px] font-bold text-primary">KiiChain / RATE DESK</h1>
+</div>
+<nav class="hidden md:flex items-center gap-2">
+<a class="font-label-sm text-primary bg-secondary-container px-3 py-1 rounded-full" href="#">Market</a>
+<a class="font-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest px-3 py-1 transition-colors" href="#">Watchlist</a>
+<a class="font-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest px-3 py-1 transition-colors" href="#">Portfolio</a>
+<a class="font-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest px-3 py-1 transition-colors" href="#">Settings</a>
+</nav>
+<button class="bg-primary-container text-on-primary-container font-label-sm px-4 py-2 rounded-lg active:scale-95 transition-transform" onclick="toggleModal('wallet-modal')">
+            Connect wallet
+        </button>
+</header>
+<!-- Main Market Content (Background) -->
+<main class="pt-20 px-gutter pb-24 md:pb-8 max-w-[1440px] mx-auto">
+<div class="flex justify-between items-end mb-8">
+<div>
+<p class="font-label-sm text-primary-container mb-1 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+                    LIVE MARKET DATA
+                </p>
+<h2 class="font-display-lg text-primary">Asset Overview</h2>
+</div>
+<div class="flex gap-2">
+<div class="bg-surface-container border border-outline-variant px-3 py-1.5 rounded flex items-center gap-2">
+<span class="font-label-sm text-on-surface-variant">24h Vol:</span>
+<span class="font-data-md text-primary">$1.24B</span>
+</div>
+</div>
+</div>
+<!-- Market Grid -->
+<div class="grid grid-cols-12 gap-unit">
+<!-- Table Header -->
+<div class="col-span-12 grid grid-cols-12 bg-surface-container-low border border-outline-variant p-2 mb-1">
+<div class="col-span-4 font-label-sm text-on-surface-variant px-2">ASSET</div>
+<div class="col-span-2 font-label-sm text-on-surface-variant text-right px-2">PRICE</div>
+<div class="col-span-2 font-label-sm text-on-surface-variant text-right px-2">24H CHANGE</div>
+<div class="col-span-2 font-label-sm text-on-surface-variant text-right px-2">MARKET CAP</div>
+<div class="col-span-2 font-label-sm text-on-surface-variant text-right px-2">TREND</div>
+</div>
+<!-- Asset Rows -->
+<script>
+                const assets = [
+                    { symbol: 'BTC', name: 'Bitcoin', price: '64,231.50', change: '+2.45%', cap: '1.2T', trend: 'up' },
+                    { symbol: 'ETH', name: 'Ethereum', price: '3,452.12', change: '-1.12%', cap: '412B', trend: 'down' },
+                    { symbol: 'SOL', name: 'Solana', price: '145.82', change: '+8.14%', cap: '64B', trend: 'up' },
+                    { symbol: 'KII', name: 'KiiChain', price: '1.24', change: '+12.05%', cap: '850M', trend: 'up' },
+                    { symbol: 'DOT', name: 'Polkadot', price: '7.12', change: '-0.45%', cap: '9.8B', trend: 'down' },
+                    { symbol: 'AVAX', name: 'Avalanche', price: '38.45', change: '+3.21%', cap: '14.2B', trend: 'up' },
+                ];
+
+                document.write(assets.map(asset => `
+                    <div class="col-span-12 grid grid-cols-12 bg-surface border border-outline-variant hover:bg-surface-container-highest transition-colors cursor-pointer group h-10 items-center">
+                        <div class="col-span-4 flex items-center gap-3 px-2">
+                            <div class="w-6 h-6 bg-secondary-container rounded flex items-center justify-center font-data-sm text-primary">${asset.symbol[0]}</div>
+                            <span class="font-data-md text-primary">${asset.name}</span>
+                            <span class="font-label-sm text-on-surface-variant opacity-60">${asset.symbol}</span>
+                        </div>
+                        <div class="col-span-2 font-data-md text-primary text-right px-2">$${asset.price}</div>
+                        <div class="col-span-2 font-data-md text-right px-2 ${asset.change.startsWith('+') ? 'text-primary-container' : 'text-error'}">${asset.change}</div>
+                        <div class="col-span-2 font-data-md text-on-surface-variant text-right px-2">$${asset.cap}</div>
+                        <div class="col-span-2 flex justify-end px-2">
+                            <div class="w-16 h-4 opacity-50 group-hover:opacity-100 transition-opacity">
+                                <svg viewBox="0 0 60 20" class="w-full h-full">
+                                    <path d="${asset.trend === 'up' ? 'M0 15 L10 12 L20 16 L30 8 L40 10 L50 4 L60 6' : 'M0 5 L10 8 L20 4 L30 12 L40 10 L50 16 L60 14'}" 
+                                          fill="none" 
+                                          stroke="${asset.trend === 'up' ? '#bef264' : '#ffb4ab'}" 
+                                          stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                `).join(''));
+            </script>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile only) -->
+<footer class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 border-t border-outline-variant bg-surface-container md:hidden px-4">
+<div class="flex flex-col items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[24px]" data-icon="insert_chart" style="font-variation-settings: 'FILL' 1;">insert_chart</span>
+<span class="font-label-sm">Market</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]" data-icon="star">star</span>
+<span class="font-label-sm">Watchlist</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-sm">Portfolio</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]" data-icon="settings">settings</span>
+<span class="font-label-sm">Settings</span>
+</div>
+</footer>
+<!-- Connect Wallet Modal Overlay -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-gutter transition-all duration-300" id="wallet-modal">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-background/80 backdrop-blur-sm" onclick="toggleModal('wallet-modal')"></div>
+<!-- Modal Card -->
+<div class="relative w-full max-w-md bg-[#141619] border border-[#222528] rounded-none shadow-2xl animate-in fade-in zoom-in duration-200">
+<!-- Modal Header -->
+<div class="flex items-center justify-between p-gutter border-b border-[#222528]">
+<h3 class="font-headline-md text-primary">Connect Wallet</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" onclick="toggleModal('wallet-modal')">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Modal Content -->
+<div class="p-gutter space-y-2">
+<p class="font-label-sm text-on-surface-variant mb-4">Choose your preferred provider to start trading assets on KiiChain.</p>
+<!-- Wallet Options -->
+<button class="w-full flex items-center justify-between p-4 bg-[#1e2117] border border-[#222528] hover:border-primary-container group transition-all duration-100 active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-sm bg-[#222528] flex items-center justify-center grayscale group-hover:grayscale-0 transition-all">
+<img class="w-6 h-6" data-alt="Minimalist geometric logo icon for MetaMask wallet in dark aesthetic, muted orange tones, vector style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwON4pgDvhWrfV30QAxusMe3CvzgiYAWc-0ur2Zp_SU5IAfaTQ6icRDq3dZH2G-N_4eHfuwC_nA8_kX1mnxd-5GT5PUKKi2iNlWx1gml0NS0MllvPSln6CKeXwcjTFhLwlgWqRPmaotaKSwOn2L9bhKVitci4tPHB7AeNe__Odtrsh0rdDAp02EQBQ2Rzpb5ViXGq2OlOQauRMDrGAVprJ0tQ9J8ubelxPYrGBFoAl7AoVZbZXOFK1Xg96nG1wbbKC_N-o95iF9RQ">
+</div>
+<span class="font-headline-md text-[16px] text-on-surface group-hover:text-primary-container transition-colors">MetaMask</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 bg-[#1e2117] border border-[#222528] hover:border-primary-container group transition-all duration-100 active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-sm bg-[#222528] flex items-center justify-center grayscale group-hover:grayscale-0 transition-all">
+<img class="w-6 h-6" data-alt="Corporate blue circular logo icon for Coinbase Wallet, minimalist 2D design, premium tech aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0msGDu6ZiWTc7tBhtH5c4Y1ghn_goS7GUp6arSCzkAu8JsLFO-SpzC7vYKwBqhrQBN2XUmrzq7g60nzvcLF4uofFWqDOxuys_IoISYhVZoozIsC2vWKRuLGXdFmFsSSKJLQCJ8bOYM7Jq5gGf744bxveFNH5k9r_5oPIloOwSmQDFuEsMpHpy-lpMuIYH0drQ-m3S9qkS4WWqTwEYcP6fW4ApUF-mTu2dv4zVYiv2OEBJfw0IeYla25SPlITP1h9V6BovGSJ5OvM">
+</div>
+<span class="font-headline-md text-[16px] text-on-surface group-hover:text-primary-container transition-colors">Coinbase Wallet</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 bg-[#1e2117] border border-[#222528] hover:border-primary-container group transition-all duration-100 active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-sm bg-[#222528] flex items-center justify-center grayscale group-hover:grayscale-0 transition-all">
+<img class="w-6 h-6" data-alt="Abstract blue connecting dots icon for WalletConnect, minimalist technical brand asset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJLPy_XEhnenJBJY4kba5HpfWzYqdX5YhyCZxjpukUe3udPAS-gVAuXWK_HqNIv8TyIa1Za9QsP6VwItapm44fXb4WIkVezzeCugkH5eMWwGb5xrmNlmh3nmTS-9Vtg-JkdAIic8fTuzgw31IhETDJ-GGDtXWJIbAjnHrfl8___7Y8aBjsE4t5AL8rONJ9HwbVgoPzXQAGUAxJwLDJT3xF6fZwzO3KrTR2SKUnnmF63XUNIVN_o1zEeOCp9aSV5nzLO08Y0Jds2Lc">
+</div>
+<span class="font-headline-md text-[16px] text-on-surface group-hover:text-primary-container transition-colors">WalletConnect</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 bg-[#1e2117] border border-[#222528] hover:border-primary-container group transition-all duration-100 active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-sm bg-[#222528] flex items-center justify-center grayscale group-hover:grayscale-0 transition-all">
+<img class="w-6 h-6" data-alt="Sleek purple ghost icon for Phantom wallet, modern digital art style, high-end financial app aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5aw7f2zaP7mox208YQ-NHXfyQ6xu1E9jA7KiKFwAb7r0_2ZhpKKHTgey1b1K-qPMjR4_2pQBxaGekSFYxd7q5S7LXFJOEvLrY_4zxuF00f20eQ2dnAvrvx6QyvnXVIVrXXQujkNt03tOZxVAUc3rErBG0h_BhFlYzfvTgvodHkgcMlBRCbJE6LPm29nxZEhVY3C7yIF5N3HFmfoVe55qERGc91jmDMOT1yte-7OaAW3Gi2j0okeBFndIJwsm6YOeUTKoDCvd9adM">
+</div>
+<span class="font-headline-md text-[16px] text-on-surface group-hover:text-primary-container transition-colors">Phantom</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<!-- Modal Footer -->
+<div class="p-gutter border-t border-[#222528] bg-surface-container-low">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-container text-[18px]" data-icon="info">info</span>
+<p class="font-label-sm text-on-surface-variant leading-tight">
+                        By connecting a wallet, you agree to Rate Desk's <a class="text-primary-container underline" href="#">Terms of Service</a> and <a class="text-primary-container underline" href="#">Privacy Policy</a>.
+                    </p>
+</div>
+</div>
+</div>
+</div>
+<script>
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }
+        }
+
+        // Initialize with modal open as requested by prompt
+        // To close it by default, just add 'hidden' to the div classes above
+    </script>
+</body></html>

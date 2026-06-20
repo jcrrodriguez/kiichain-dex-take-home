@@ -5,8 +5,8 @@ import {
   useReducer,
   type PropsWithChildren,
 } from 'react'
+import { sileo } from 'sileo'
 import { useAccount } from 'wagmi'
-import { useToast } from '../../components/ui/Toast'
 import { useWalletDialog } from '../wallet/WalletDialogContext'
 import { WatchlistContext } from './WatchlistContext'
 import { getWatchlistKey, readWatchlist, writeWatchlist } from './persistence'
@@ -36,38 +36,38 @@ function AddressWatchlistProvider({
     storageKey,
     (key) => (key ? readWatchlist(key) : []),
   )
-  const account = useAccount()
-  const walletDialog = useWalletDialog()
-  const toast = useToast()
+  const { isConnected } = useAccount()
+  const { pendingSymbol, clearPending, openForSymbol } = useWalletDialog()
+
   useEffect(() => {
     if (storageKey) writeWatchlist(storageKey, symbols)
   }, [storageKey, symbols])
 
   useEffect(() => {
-    if (account.isConnected && walletDialog.pendingSymbol) {
-      dispatch({ type: 'add', symbol: walletDialog.pendingSymbol })
-      walletDialog.clearPending()
+    if (isConnected && pendingSymbol) {
+      dispatch({ type: 'add', symbol: pendingSymbol })
+      clearPending()
     }
-  }, [account.isConnected, walletDialog])
+  }, [clearPending, isConnected, pendingSymbol])
 
   const isWatched = useCallback((symbol: string) => symbols.includes(symbol), [symbols])
   const requestAdd = useCallback(
     (symbol: string) => {
-      if (!account.isConnected) {
-        walletDialog.openForSymbol(symbol)
+      if (!isConnected) {
+        openForSymbol(symbol)
         return
       }
       dispatch({ type: 'add', symbol })
-      toast.notify(`${symbol} added to watchlist`)
+      sileo.success({ title: `${symbol} added to watchlist` })
     },
-    [account.isConnected, toast, walletDialog],
+    [isConnected, openForSymbol],
   )
   const remove = useCallback(
     (symbol: string) => {
       dispatch({ type: 'remove', symbol })
-      toast.notify(`${symbol} removed from watchlist`)
+      sileo.success({ title: `${symbol} removed from watchlist` })
     },
-    [toast],
+    [],
   )
   const toggle = useCallback(
     (symbol: string) => {

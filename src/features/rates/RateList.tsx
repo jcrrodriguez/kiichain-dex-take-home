@@ -4,33 +4,43 @@ import { motion, useReducedMotion } from 'framer-motion'
 
 interface RateListProps {
   rates: RatesResponse
-  symbols?: string[]
+  symbols: string[]
   isWatched: (symbol: string) => boolean
   onToggle: (symbol: string) => void
+  staggerRows?: boolean
 }
 
-export function RateList({ rates, symbols, isWatched, onToggle }: RateListProps) {
+export function RateList({ rates, symbols, isWatched, onToggle, staggerRows = false }: RateListProps) {
   const reduceMotion = useReducedMotion()
-  const sortedSymbols = [...(symbols ?? Object.keys(rates))].sort((a, b) =>
-    a.localeCompare(b),
-  )
 
   return (
-    <motion.ul
-      className="overflow-hidden rounded-2xl border border-ink-800 bg-ink-900 shadow-panel"
-      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+    <motion.div
+      className="overflow-hidden rounded-3xl border border-ink-800 bg-ink-900 shadow-panel"
+      initial={staggerRows || reduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28 }}
     >
-      {sortedSymbols.map((symbol) => (
-        <RateRow
-          key={symbol}
-          symbol={symbol}
-          usdRate={rates[symbol]}
-          watched={isWatched(symbol)}
-          onToggle={onToggle}
-        />
-      ))}
-    </motion.ul>
+      <div
+        aria-hidden="true"
+        className="text-label hidden grid-cols-[minmax(0,1fr)_auto_auto] gap-5 border-b border-ink-800 px-6 py-3 text-muted sm:grid"
+      >
+        <span>Asset</span>
+        <span className="text-right">Price (USD)</span>
+        <span className="text-right">Watch</span>
+      </div>
+      <ul>
+        {symbols.map((symbol, index) => (
+          <RateRow
+            key={symbol}
+            index={index}
+            stagger={staggerRows}
+            symbol={symbol}
+            usdRate={rates[symbol]}
+            watched={isWatched(symbol)}
+            onToggle={onToggle}
+          />
+        ))}
+      </ul>
+    </motion.div>
   )
 }

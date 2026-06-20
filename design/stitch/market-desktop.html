@@ -1,0 +1,406 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>KiiChain / RATE DESK - Market</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom scrollbar for terminal feel */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #0c0f07; }
+        ::-webkit-scrollbar-thumb { background: #434938; }
+        ::-webkit-scrollbar-thumb:hover { background: #8d937e; }
+
+        @keyframes pulse-dot {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+        .animate-pulse-dot { animation: pulse-dot 2s infinite; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#2e3227",
+                        "inverse-surface": "#e2e4d5",
+                        "on-background": "#e2e4d5",
+                        "on-tertiary-fixed": "#201731",
+                        "on-primary": "#233600",
+                        "on-tertiary-container": "#6a5e7d",
+                        "secondary": "#c0c7d6",
+                        "surface-container-highest": "#33362b",
+                        "tertiary": "#fffeff",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0c0f07",
+                        "on-primary-fixed": "#131f00",
+                        "surface-container-low": "#1a1d13",
+                        "primary-container": "#bef264",
+                        "on-tertiary-fixed-variant": "#4d425e",
+                        "secondary-container": "#404754",
+                        "tertiary-fixed": "#ecdcff",
+                        "surface-container": "#1e2117",
+                        "surface-tint": "#a4d64c",
+                        "primary": "#fefff1",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#434938",
+                        "on-secondary-fixed-variant": "#404754",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#c0c7d6",
+                        "on-secondary": "#2a313d",
+                        "secondary-fixed": "#dce2f3",
+                        "surface-bright": "#373a30",
+                        "surface-variant": "#33362b",
+                        "on-surface": "#e2e4d5",
+                        "on-surface-variant": "#c3c9b2",
+                        "tertiary-container": "#ebdbff",
+                        "on-secondary-container": "#aeb5c5",
+                        "on-primary-fixed-variant": "#354e00",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#4b6e00",
+                        "outline": "#8d937e",
+                        "surface": "#11140c",
+                        "background": "#11140c",
+                        "on-secondary-fixed": "#151c27",
+                        "tertiary-fixed-dim": "#cfc0e3",
+                        "surface-container-high": "#282b21",
+                        "primary-fixed": "#bff365",
+                        "surface-dim": "#11140c",
+                        "on-tertiary": "#362b47",
+                        "inverse-primary": "#476800",
+                        "primary-fixed-dim": "#a4d64c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "row-height-dense": "32px",
+                        "row-height-standard": "48px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "data-lg": ["JetBrains Mono"],
+                        "data-md": ["JetBrains Mono"],
+                        "data-sm": ["JetBrains Mono"],
+                        "body-md": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "data-lg": ["18px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "data-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-gutter h-16 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant">
+<div class="flex items-center gap-6">
+<!-- Brand Logo -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary-container rounded-lg flex items-center justify-center text-on-primary-container font-extrabold text-xl">K</div>
+<span class="hidden md:block font-display-lg text-headline-md font-bold text-primary tracking-tight">KiiChain / RATE DESK</span>
+</div>
+<!-- Navigation Tabs -->
+<nav class="hidden md:flex items-center gap-1">
+<a class="text-primary dark:text-primary-fixed bg-secondary-container dark:bg-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm transition-colors active:scale-95 duration-100" href="#">Market</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface px-3 py-1 font-label-sm text-label-sm transition-colors active:scale-95 duration-100" href="#">Watchlist</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary-container text-on-primary-container px-4 py-2 rounded-lg font-label-sm text-label-sm font-bold hover:brightness-110 active:scale-95 transition-all">
+                Connect wallet
+            </button>
+<button class="md:hidden text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-24 pb-20 md:pb-8 px-gutter max-w-7xl mx-auto">
+<!-- Header Section -->
+<section class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-variant pb-6">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse-dot"></span>
+<span class="text-primary-container font-label-sm text-[10px] tracking-[0.2em] uppercase font-bold">LIVE MARKET</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary">USD reference rates</h1>
+<p class="text-on-surface-variant font-body-md">Global aggregate real-time pricing across 40+ liquid exchanges.</p>
+</div>
+<div class="text-right">
+<div class="font-data-sm text-on-surface-variant mb-1">NETWORK STATUS: <span class="text-primary-container">OPTIMAL</span></div>
+<div class="font-data-md text-on-surface tracking-tighter">
+                    LAST UPDATED: <span class="text-primary-fixed">03:43:42</span>
+</div>
+</div>
+</section>
+<!-- Market Overview Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+<div class="col-span-1 p-4 bg-surface-container border border-outline-variant rounded-xl flex flex-col justify-between h-32">
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase">24h Vol</span>
+<div class="font-data-lg text-primary">$142.8B</div>
+<div class="text-[10px] text-primary-container font-data-sm">+4.2% VS PREV</div>
+</div>
+<div class="col-span-1 p-4 bg-surface-container border border-outline-variant rounded-xl flex flex-col justify-between h-32">
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase">Dominance</span>
+<div class="font-data-lg text-primary">BTC 52.4%</div>
+<div class="text-[10px] text-error font-data-sm">-0.1% VS PREV</div>
+</div>
+<div class="col-span-1 md:col-span-2 p-4 bg-surface-container border border-outline-variant rounded-xl flex items-center justify-between overflow-hidden relative">
+<div class="z-10">
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase block mb-2">KiiChain Index (KCI)</span>
+<div class="font-data-lg text-primary-container">$2,841.02</div>
+<div class="text-[10px] text-primary-fixed font-data-sm">REAL-TIME AGGREGATE</div>
+</div>
+<div class="w-1/2 h-full opacity-30">
+
+</div>
+</div>
+</div>
+<!-- Token List Table -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-high">
+<th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider">Asset</th>
+<th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider text-right">Price (USD)</th>
+<th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider text-right">24h Change</th>
+<th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider text-right hidden md:table-cell">24h Volume</th>
+<th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider text-right hidden lg:table-cell">Market Cap</th>
+<th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider text-center">Watch</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- BTC Row -->
+<tr class="hover:bg-surface-container-highest transition-colors group cursor-pointer h-row-height-standard">
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#F7931A] flex items-center justify-center font-bold text-white text-xs">₿</div>
+<div>
+<div class="font-data-md text-primary font-bold">BTC</div>
+<div class="text-[10px] text-on-surface-variant leading-none">Bitcoin</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2 text-right font-data-md text-primary">$64,231.50</td>
+<td class="px-4 py-2 text-right font-data-md text-primary-container">+1.2%</td>
+<td class="px-4 py-2 text-right font-data-md text-on-surface-variant hidden md:table-cell">$32.1B</td>
+<td class="px-4 py-2 text-right font-data-md text-on-surface-variant hidden lg:table-cell">$1.2T</td>
+<td class="px-4 py-2 text-center">
+<button class="text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="star">star</span>
+</button>
+</td>
+</tr>
+<!-- ETH Row -->
+<tr class="hover:bg-surface-container-highest transition-colors group cursor-pointer h-row-height-standard">
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#627EEA] flex items-center justify-center font-bold text-white text-xs">Ξ</div>
+<div>
+<div class="font-data-md text-primary font-bold">ETH</div>
+<div class="text-[10px] text-on-surface-variant leading-none">Ethereum</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2 text-right font-data-md text-primary">$3,412.82</td>
+<td class="px-4 py-2 text-right font-data-md text-error">-0.4%</td>
+<td class="px-4 py-2 text-right font-data-md text-on-surface-variant hidden md:table-cell">$18.4B</td>
+<td class="px-4 py-2 text-right font-data-md text-on-surface-variant hidden lg:table-cell">$410.2B</td>
+<td class="px-4 py-2 text-center">
+<button class="text-primary-container">
+<span class="material-symbols-outlined text-[20px] fill-icon" data-icon="star" data-weight="fill">star</span>
+</button>
+</td>
+</tr>
+<!-- SOL Row -->
+<tr class="hover:bg-surface-container-highest transition-colors group cursor-pointer h-row-height-standard">
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#14F195] flex items-center justify-center font-bold text-black text-[10px]">SOL</div>
+<div>
+<div class="font-data-md text-primary font-bold">SOL</div>
+<div class="text-[10px] text-on-surface-variant leading-none">Solana</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2 text-right font-data-md text-primary">$142.55</td>
+<td class="px-4 py-2 text-right font-data-md text-primary-container">+5.7%</td>
+<td class="px-4 py-2 text-right font-data-md text-on-surface-variant hidden md:table-cell">$4.2B</td>
+<td class="px-4 py-2 text-right font-data-md text-on-surface-variant hidden lg:table-cell">$63.1B</td>
+<td class="px-4 py-2 text-center">
+<button class="text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="star">star</span>
+</button>
+</td>
+</tr>
+<!-- KII Row -->
+<tr class="hover:bg-surface-container-highest transition-colors group cursor-pointer h-row-height-standard bg-primary/5">
+<td class="px-4 py-2 border-l-2 border-primary-container">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center font-bold text-on-primary-container text-[10px]">KII</div>
+<div>
+<div class="font-data-md text-primary font-bold">KII</div>
+<div class="text-[10px] text-on-surface-variant leading-none">KiiChain</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2 text-right font-data-md text-primary">$1.024</td>
+<td class="px-4 py-2 text-right font-data-md text-primary-container">+0.0%</td>
+<td class="px-4 py-2 text-right font-data-md text-on-surface-variant hidden md:table-cell">$850M</td>
+<td class="px-4 py-2 text-right font-data-md text-on-surface-variant hidden lg:table-cell">$1.02B</td>
+<td class="px-4 py-2 text-center">
+<button class="text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="star">star</span>
+</button>
+</td>
+</tr>
+<!-- LINK Row -->
+<tr class="hover:bg-surface-container-highest transition-colors group cursor-pointer h-row-height-standard">
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#2A5ADA] flex items-center justify-center font-bold text-white text-[10px]">LNK</div>
+<div>
+<div class="font-data-md text-primary font-bold">LINK</div>
+<div class="text-[10px] text-on-surface-variant leading-none">Chainlink</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2 text-right font-data-md text-primary text-primary-fixed">$18.24</td>
+<td class="px-4 py-2 text-right font-data-md text-primary-container">+2.3%</td>
+<td class="px-4 py-2 text-right font-data-md text-on-surface-variant hidden md:table-cell">$1.1B</td>
+<td class="px-4 py-2 text-right font-data-md text-on-surface-variant hidden lg:table-cell">$10.7B</td>
+<td class="px-4 py-2 text-center">
+<button class="text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="star">star</span>
+</button>
+</td>
+</tr>
+<!-- DOT Row -->
+<tr class="hover:bg-surface-container-highest transition-colors group cursor-pointer h-row-height-standard">
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#E6007A] flex items-center justify-center font-bold text-white text-[10px]">DOT</div>
+<div>
+<div class="font-data-md text-primary font-bold">DOT</div>
+<div class="text-[10px] text-on-surface-variant leading-none">Polkadot</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2 text-right font-data-md text-primary">$9.12</td>
+<td class="px-4 py-2 text-right font-data-md text-error">-1.1%</td>
+<td class="px-4 py-2 text-right font-data-md text-on-surface-variant hidden md:table-cell">$420M</td>
+<td class="px-4 py-2 text-right font-data-md text-on-surface-variant hidden lg:table-cell">$13.1B</td>
+<td class="px-4 py-2 text-center">
+<button class="text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="star">star</span>
+</button>
+</td>
+</tr>
+<!-- MATIC Row -->
+<tr class="hover:bg-surface-container-highest transition-colors group cursor-pointer h-row-height-standard">
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#8247E5] flex items-center justify-center font-bold text-white text-[10px]">POL</div>
+<div>
+<div class="font-data-md text-primary font-bold">MATIC</div>
+<div class="text-[10px] text-on-surface-variant leading-none">Polygon</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2 text-right font-data-md text-primary">$0.98</td>
+<td class="px-4 py-2 text-right font-data-md text-primary-container">+0.4%</td>
+<td class="px-4 py-2 text-right font-data-md text-on-surface-variant hidden md:table-cell">$680M</td>
+<td class="px-4 py-2 text-right font-data-md text-on-surface-variant hidden lg:table-cell">$9.8B</td>
+<td class="px-4 py-2 text-center">
+<button class="text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="star">star</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Controls -->
+<div class="p-4 bg-surface-container border-t border-outline-variant flex items-center justify-between">
+<span class="font-data-sm text-on-surface-variant">SHOWING 1-7 OF 240 ASSETS</span>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 md:hidden px-4 bg-surface-container dark:bg-surface-container border-t border-outline-variant dark:border-outline-variant">
+<a class="flex flex-col items-center justify-center text-primary-container dark:text-primary-container active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-[24px] fill-icon" data-icon="insert_chart" data-weight="fill">insert_chart</span>
+<span class="font-label-sm text-label-sm mt-1">Market</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="star">star</span>
+<span class="font-label-sm text-label-sm mt-1">Watchlist</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm mt-1">Portfolio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm mt-1">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple real-time interaction: flash prices
+        setInterval(() => {
+            const prices = document.querySelectorAll('td:nth-child(2)');
+            const randomIdx = Math.floor(Math.random() * prices.length);
+            const priceEl = prices[randomIdx];
+            
+            priceEl.classList.add('text-primary-fixed');
+            setTimeout(() => {
+                priceEl.classList.remove('text-primary-fixed');
+            }, 500);
+        }, 3000);
+
+        // Update time display
+        setInterval(() => {
+            const timeEl = document.querySelector('.text-primary-fixed');
+            if (timeEl) {
+                const now = new Date();
+                timeEl.textContent = now.toTimeString().split(' ')[0];
+            }
+        }, 1000);
+    </script>
+</body></html>

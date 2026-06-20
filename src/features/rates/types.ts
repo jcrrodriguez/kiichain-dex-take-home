@@ -1,7 +1,6 @@
 export type RatesResponse = Record<string, number>
 
-export interface Rate {
-  symbol: string
-  usdRate: number
+export interface SessionPoint {
+  t: number
+  price: number
 }
-
