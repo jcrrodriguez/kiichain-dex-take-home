@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { SNAP_SPRING } from '../../lib/motion'
 
 interface WatchToggleButtonProps {
   symbol: string
@@ -14,7 +15,6 @@ const SIZES = {
   lg: { button: 'min-h-12 min-w-12', glyph: 'size-4', vertical: 'h-4 w-[2.5px]', horizontal: 'h-[2.5px] w-4' },
 }
 
-const MORPH_EASE = [0.34, 1.56, 0.64, 1] as const
 
 export function WatchToggleButton({ symbol, watched, onToggle, size = 'sm', label, className = '' }: WatchToggleButtonProps) {
   const reduceMotion = useReducedMotion()
@@ -24,7 +24,7 @@ export function WatchToggleButton({ symbol, watched, onToggle, size = 'sm', labe
     <button
       aria-label={`${watched ? 'Remove' : 'Add'} ${symbol} ${watched ? 'from' : 'to'} watchlist`}
       aria-pressed={watched}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full border transition-colors duration-300 active:scale-90 ${dims.button} ${watched ? 'border-kii-400/40 bg-kii-950 text-kii-300' : 'border-ink-700 text-muted hover:border-kii-400/50 hover:text-white'} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full border transition-[color,background-color,border-color,transform] duration-150 ease-out-strong active:scale-[0.97] ${dims.button} ${watched ? 'border-kii-400/40 bg-kii-950 text-kii-300' : 'border-ink-700 text-muted hover:border-kii-400/50 hover:text-white'} ${className}`}
       type="button"
       onClick={() => onToggle(symbol)}
     >
@@ -32,14 +32,14 @@ export function WatchToggleButton({ symbol, watched, onToggle, size = 'sm', labe
       <motion.span
         animate={{ rotate: watched ? 180 : 0 }}
         className={`relative ${dims.glyph}`}
-        transition={{ duration: reduceMotion ? 0 : 0.4, ease: MORPH_EASE }}
+        transition={reduceMotion ? { duration: 0 } : SNAP_SPRING}
       >
         <span aria-hidden="true" className={`absolute inset-0 m-auto rounded-full bg-current ${dims.horizontal}`} />
         <motion.span
           animate={{ scaleY: watched ? 0 : 1 }}
           aria-hidden="true"
           className={`absolute inset-0 m-auto rounded-full bg-current ${dims.vertical}`}
-          transition={{ duration: reduceMotion ? 0 : 0.32, ease: MORPH_EASE }}
+          transition={reduceMotion ? { duration: 0 } : SNAP_SPRING}
         />
       </motion.span>
     </button>

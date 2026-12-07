@@ -23,8 +23,8 @@ export function StatePanel({
   return (
     <section className="rounded-3xl border border-ink-800 bg-ink-900 px-6 py-16 text-center shadow-panel">
       <div aria-hidden="true" className="relative mx-auto mb-6 grid size-16 place-items-center">
-        <span className="absolute inset-0 rounded-full border border-ink-700 motion-safe:animate-pulse" />
-        <span className="absolute inset-2 rounded-full border border-kii-400/30 motion-safe:animate-pulse" />
+        <span className="absolute inset-0 rounded-full border border-ink-700" />
+        <span className="absolute inset-2 rounded-full border border-kii-400/30" />
         <span className="grid size-12 place-items-center rounded-full border border-kii-400/25 bg-kii-950 font-mono text-kii-400">
           {icon}
         </span>

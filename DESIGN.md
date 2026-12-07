@@ -6,7 +6,7 @@ The visual language is a true-black canvas with a single vivid neon-lime accent,
 
 Layout starts as a two-column mobile row and becomes a table-like three-column presentation on larger screens; loading skeletons preserve that geometry so nothing jumps when data arrives. Market and Watchlist share one `RateBrowser`: a filter input plus a List/Grid toggle (persisted per page in `localStorage`, forced to Grid under `sm:`). Every recoverable situation — empty list, failed fetch, disconnected wallet, stale background refresh, an unknown token symbol — gets its own explanation and a next action instead of a blank screen.
 
-Motion is functional, not decorative: new query data fades in, the active nav/segmented-control pill slides between tabs, the watchlist toggle morphs a "+" into a check, price changes and the "Live/Refreshing…" status roll digit-by-digit via `SlotText`, and the header nav docks/hides on scroll to give the long list more room. Everything routes through `useReducedMotion` and the global `prefers-reduced-motion` media query.
+Motion is functional, not decorative: new query data fades in, the active nav/segmented-control pill slides between tabs, the watchlist toggle morphs a "+" into a "−", price changes and the "Live/Refreshing…" status roll digit-by-digit via `SlotText`, and the header nav docks/hides on scroll to give the long list more room. Everything routes through `useReducedMotion` and the global `prefers-reduced-motion` media query.
 
 ## Architecture
 

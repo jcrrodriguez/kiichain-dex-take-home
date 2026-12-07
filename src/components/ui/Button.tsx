@@ -8,7 +8,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 export function Button({ className = '', variant = 'secondary', size = 'md', children, ...props }: ButtonProps) {
   const variants = {
     primary:
-      'group relative overflow-hidden rounded-full border-transparent bg-gradient-to-b from-kii-300 via-kii-400 to-kii-500 text-button text-ink-950 shadow-glow hover:brightness-105 active:brightness-95',
+      'rounded-full border-transparent bg-gradient-to-b from-kii-300 via-kii-400 to-kii-500 text-button text-ink-950 shadow-glow hoverable:enabled:hover:brightness-105 hoverable:enabled:hover:shadow-[0_0_34px_0_rgba(213,253,105,0.28)] active:brightness-95',
     secondary: 'rounded-xl border-ink-700 bg-ink-800 text-button text-white hover:border-kii-400/60',
     ghost: 'rounded-xl border-transparent bg-transparent text-button text-muted hover:bg-ink-800 hover:text-white',
   }
@@ -21,27 +21,10 @@ export function Button({ className = '', variant = 'secondary', size = 'md', chi
   return (
     <button
       type="button"
-      className={`inline-flex items-center justify-center border transition active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center border transition-[color,background-color,border-color,box-shadow,filter,opacity,transform] duration-150 ease-out-strong active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`}
       {...props}
     >
-      {variant === 'primary' ? (
-        <>
-          <span className="relative z-10 flex items-center justify-center gap-2">
-            <span className="inline-block transition-all duration-300 hoverable:group-hover:translate-x-3 hoverable:group-hover:opacity-0">
-              {children}
-            </span>
-          </span>
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 z-10 flex translate-x-3 items-center justify-center gap-2 opacity-0 transition-all duration-300 hoverable:group-hover:translate-x-0 hoverable:group-hover:opacity-100"
-          >
-            <span>{children}</span>
-            <ArrowRightIcon className="size-4" />
-          </span>
-        </>
-      ) : (
-        children
-      )}
+      {children}
     </button>
   )
 }

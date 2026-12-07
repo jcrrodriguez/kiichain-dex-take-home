@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useAccount, useConnect } from 'wagmi'
+import { ProviderNotFoundError, useAccount, useConnect } from 'wagmi'
 import { Button } from '../../components/ui/Button'
 import { Dialog } from '../../components/ui/Dialog'
 import { useWalletDialog } from './WalletDialogContext'
@@ -8,7 +8,10 @@ export function WalletDialog() {
   const dialog = useWalletDialog()
   const account = useAccount()
   const connection = useConnect()
-  const metaMask = connection.connectors.find((connector) => connector.id === 'metaMask')
+  // Prefer MetaMask's EIP-6963 announcement: it works even when another wallet extension owns window.ethereum.
+  const metaMask =
+    connection.connectors.find((connector) => connector.id === 'io.metamask') ??
+    connection.connectors.find((connector) => connector.id === 'metaMask')
 
   useEffect(() => {
     if (account.isConnected) dialog.setOpen(false)
@@ -21,10 +24,10 @@ export function WalletDialog() {
   return (
     <Dialog.Root open={dialog.open} onOpenChange={dialog.setOpen}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm data-[state=open]:animate-overlay-in data-[state=closed]:animate-overlay-out" />
         <Dialog.Content
           aria-describedby="connect-description"
-          className="fixed left-1/2 top-1/2 z-50 w-[min(92vw,28rem)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-3xl border border-ink-700 bg-ink-900 shadow-panel"
+          className="fixed left-1/2 top-1/2 z-50 w-[min(92vw,28rem)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-3xl border border-ink-700 bg-ink-900 shadow-panel data-[state=open]:animate-dialog-in data-[state=closed]:animate-dialog-out"
         >
           <div className="flex items-start justify-between gap-4 border-b border-ink-800 px-6 py-5">
             <div>
@@ -34,7 +37,7 @@ export function WalletDialog() {
               </Dialog.Description>
             </div>
             <Dialog.Close asChild>
-              <button aria-label="Close" className="rounded-full bg-ink-800 p-2 text-muted hover:text-white" type="button">
+              <button aria-label="Close" className="grid size-9 shrink-0 place-items-center rounded-full bg-ink-800 text-muted hover:text-white" type="button">
                 ✕
               </button>
             </Dialog.Close>
@@ -63,7 +66,9 @@ export function WalletDialog() {
             {!metaMask ? <p className="mt-3 text-xs text-warning">MetaMask was not detected in this browser.</p> : null}
             {connection.error ? (
               <p className="mt-3 rounded-xl border border-danger/30 bg-danger/10 p-3 text-sm text-danger" role="alert">
-                {connection.error.message}
+                {connection.error instanceof ProviderNotFoundError
+                  ? 'MetaMask was not detected in this browser. Install or enable the extension and reload the page.'
+                  : connection.error.message}
               </p>
             ) : null}
           </div>

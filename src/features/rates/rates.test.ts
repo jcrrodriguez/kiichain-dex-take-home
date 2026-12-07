@@ -9,9 +9,14 @@ describe('parseRatesResponse', () => {
     })
   })
 
+  it('accepts decimal strings as sent by the live API', () => {
+    expect(parseRatesResponse({ BTC: '62365.470000000000000000' })).toEqual({ BTC: 62365.47 })
+  })
+
   it.each([
     [['BTC']],
-    [{ BTC: '62365.47' }],
+    [{ BTC: 'abc' }],
+    [{ BTC: '' }],
     [{ BTC: Number.NaN }],
     [null],
   ])('rejects invalid API data %#', (value) => {

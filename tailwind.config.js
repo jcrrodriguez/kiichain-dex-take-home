@@ -29,7 +29,23 @@ export default {
       boxShadow: {
         panel: '0 24px 80px rgba(0, 0, 0, 0.28)',
         focus: '0 0 0 3px rgba(213, 253, 105, 0.24)',
-        glow: '0 0 48px 0 rgba(213, 253, 105, 0.4)',
+        glow: '0 0 24px 0 rgba(213, 253, 105, 0.2)',
+      },
+      transitionTimingFunction: {
+        'out-strong': 'cubic-bezier(0.23, 1, 0.32, 1)',
+        'in-out-strong': 'cubic-bezier(0.77, 0, 0.175, 1)',
+      },
+      keyframes: {
+        'dialog-in': { from: { opacity: '0', scale: '0.96' }, to: { opacity: '1', scale: '1' } },
+        'dialog-out': { from: { opacity: '1', scale: '1' }, to: { opacity: '0', scale: '0.96' } },
+        'overlay-in': { from: { opacity: '0' }, to: { opacity: '1' } },
+        'overlay-out': { from: { opacity: '1' }, to: { opacity: '0' } },
+      },
+      animation: {
+        'dialog-in': 'dialog-in 200ms cubic-bezier(0.23, 1, 0.32, 1)',
+        'dialog-out': 'dialog-out 150ms cubic-bezier(0.23, 1, 0.32, 1) forwards',
+        'overlay-in': 'overlay-in 200ms cubic-bezier(0.23, 1, 0.32, 1)',
+        'overlay-out': 'overlay-out 150ms cubic-bezier(0.23, 1, 0.32, 1) forwards',
       },
     },
   },

@@ -1,4 +1,3 @@
-import { SlotText } from 'slot-text/react'
 import { Skeleton } from '../components/ui/Skeleton'
 import { StatePanel } from '../components/ui/StatePanel'
 import { RateBrowser } from '../features/rates/RateBrowser'
@@ -50,11 +49,7 @@ export function MarketPage() {
           <time className="mt-1 block text-sm text-white" dateTime={new Date(rates.dataUpdatedAt).toISOString()}>
             {formatUpdatedAt(rates.dataUpdatedAt)}
           </time>
-          <SlotText
-            className="mt-1 block text-kii-400"
-            options={{ direction: rates.isFetching ? 'up' : 'down' }}
-            text={rates.isFetching ? 'Refreshing…' : 'Live'}
-          />
+          <span className="mt-1 block min-h-4 text-kii-400">{rates.isFetching ? 'Refreshing…' : null}</span>
         </p>
       </section>
       <RateBrowser

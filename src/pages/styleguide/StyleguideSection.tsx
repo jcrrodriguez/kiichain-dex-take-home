@@ -1,20 +1,19 @@
-import type { PropsWithChildren } from 'react'
+import type { PropsWithChildren, ReactNode } from 'react'
 
 interface StyleguideSectionProps extends PropsWithChildren {
   title: string
-  description?: string
+  meta?: ReactNode
+  className?: string
 }
 
-export function StyleguideSection({
-  title,
-  description,
-  children,
-}: StyleguideSectionProps) {
+export function StyleguideSection({ title, meta, className = '', children }: StyleguideSectionProps) {
   return (
-    <section>
-      <h2 className="text-label text-kii-400">{title}</h2>
-      {description ? <p className="mt-2 max-w-3xl text-sm text-muted">{description}</p> : null}
-      <div className="mt-4">{children}</div>
+    <section className={`flex flex-col overflow-hidden rounded-3xl bg-ink-900 p-5 ${className}`}>
+      <div className="flex items-baseline justify-between gap-3 text-xs font-semibold text-muted">
+        <h2>{title}</h2>
+        {meta ? <span className="truncate font-mono font-normal">{meta}</span> : null}
+      </div>
+      <div className="mt-3 grid min-h-0 flex-1 place-items-center">{children}</div>
     </section>
   )
 }

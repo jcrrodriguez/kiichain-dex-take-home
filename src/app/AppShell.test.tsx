@@ -41,7 +41,7 @@ describe('AppShell mobile navigation', () => {
 
     Object.defineProperty(window, 'scrollY', { configurable: true, value: 120 })
     fireEvent.scroll(window)
-    expect(nav.parentElement).toHaveClass('top-[5.5rem]')
+    expect(nav.parentElement).toHaveClass('top-[4.5rem]', 'translate-y-4')
     expect(nav).toHaveAttribute('data-scroll-state', 'hidden')
     expect(nav).toHaveClass('-translate-y-[calc(100%+2rem)]')
 

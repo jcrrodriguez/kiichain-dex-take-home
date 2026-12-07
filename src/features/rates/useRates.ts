@@ -8,7 +8,11 @@ export function parseRatesResponse(value: unknown): RatesResponse {
     throw new Error('Invalid rates response')
   }
 
-  const entries = Object.entries(value)
+  // The live API sends rates as decimal strings ("86890.72…"); plain numbers are accepted too.
+  const entries = Object.entries(value).map(([symbol, rate]) => [
+    symbol,
+    typeof rate === 'string' && rate.trim() !== '' ? Number(rate) : rate,
+  ])
   if (
     entries.some(
       ([symbol, rate]) =>

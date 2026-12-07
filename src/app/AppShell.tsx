@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { SNAP_SPRING } from '../lib/motion'
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, ScrollRestoration } from 'react-router-dom'
 import { useAccount } from 'wagmi'
@@ -47,19 +48,19 @@ export function AppShell() {
         }`}>
           <NavLink className="flex items-center gap-3" to="/">
             <span className="grid size-9 place-items-center rounded-xl bg-kii-400 font-mono text-sm font-black text-ink-950">
-              K
+              M
             </span>
             <span>
-              <span className="block text-sm font-bold">KiiChain</span>
+              <span className="block text-sm font-bold">Market</span>
               <span className="block text-label text-muted">Rate desk</span>
             </span>
           </NavLink>
-          <div className={`fixed left-1/2 z-50 w-fit -translate-x-1/2 justify-self-center transition-[top] duration-300 lg:static lg:col-start-2 lg:row-start-1 lg:z-auto lg:translate-x-0 ${
-            navDocked ? 'top-[5.5rem]' : disconnected ? 'top-[5.5rem]' : 'top-[4.5rem]'
-          }`}>
+          <div className={`fixed left-1/2 z-50 w-fit -translate-x-1/2 justify-self-center transition-transform duration-300 ease-out-strong lg:static lg:col-start-2 lg:row-start-1 lg:z-auto lg:translate-x-0 lg:translate-y-0 ${
+            disconnected ? 'top-[5.5rem]' : 'top-[4.5rem]'
+          } ${navDocked && !disconnected ? 'translate-y-4' : ''}`}>
             <nav
               aria-label="Primary navigation"
-              className={`flex w-fit items-center justify-center gap-1 rounded-full border border-ink-800 bg-ink-900/95 p-1 shadow-panel backdrop-blur transition-transform duration-300 lg:translate-y-0 ${
+              className={`flex w-fit items-center justify-center gap-1 rounded-full border border-ink-800 bg-ink-900/95 p-1 shadow-panel backdrop-blur transition-transform duration-300 ease-out-strong lg:translate-y-0 ${
                 navVisible
                   ? 'translate-y-0'
                   : disconnected
@@ -76,7 +77,7 @@ export function AppShell() {
                         <motion.span
                           className="absolute inset-0 rounded-full bg-kii-400"
                           layoutId="primary-nav-pill"
-                          transition={reduceMotion ? { duration: 0 } : { type: 'spring', duration: 0.35, bounce: 0.15 }}
+                          transition={reduceMotion ? { duration: 0 } : SNAP_SPRING}
                         />
                       ) : null}
                       <span className={`relative z-10 transition-colors duration-150 ${isActive ? 'text-ink-950' : 'text-muted hover:text-white'}`}>

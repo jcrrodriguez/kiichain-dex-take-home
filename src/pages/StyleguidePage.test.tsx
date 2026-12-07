@@ -30,11 +30,16 @@ describe('StyleguidePage', () => {
     )
 
     for (const heading of [
-      'Color tokens',
-      'Shape & elevation',
-      'Typography',
+      'Accent',
+      'Surface',
+      'Status',
+      'Display',
+      'Body',
+      'Data',
       'Buttons',
       'Motion',
+      'Segmented',
+      'Elevation',
       'States & feedback',
     ]) {
       expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument()
@@ -42,6 +47,24 @@ describe('StyleguidePage', () => {
 
     expect(screen.queryByRole('heading', { name: 'Market row' })).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Rate grid card' })).not.toBeInTheDocument()
+  })
+
+  it('expands into the detailed catalogue', async () => {
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter>
+        <StyleguidePage />
+      </MemoryRouter>,
+    )
+
+    expect(screen.queryByRole('heading', { name: 'Motion tokens' })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Expand' }))
+
+    for (const heading of ['Filter toolbar', 'Empty & error states', 'Color tokens', 'Shape', 'Motion tokens']) {
+      expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument()
+    }
+    expect(screen.getByRole('button', { name: 'Collapse' })).toHaveAttribute('aria-expanded', 'true')
   })
 
   it('triggers the Sileo toast example', async () => {
@@ -54,8 +77,11 @@ describe('StyleguidePage', () => {
 
     await user.click(screen.getByRole('button', { name: 'Trigger toast' }))
 
-    expect(mocks.success).toHaveBeenCalledWith({
-      title: 'BTC added to watchlist',
-    })
+    await user.click(screen.getByRole('button', { name: 'Trigger toast' }))
+
+    expect(mocks.success).toHaveBeenCalledTimes(2)
+    const [first, second] = mocks.success.mock.calls.map(([options]) => options)
+    expect(first).toMatchObject({ title: 'BTC added to watchlist' })
+    expect(first.id).not.toBe(second.id)
   })
 })
